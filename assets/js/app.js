@@ -351,9 +351,11 @@
       updateUI();
     };
 
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
+        try {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        } catch (e) {}
       });
     }
   }
