@@ -59,6 +59,42 @@ python3 -m http.server 8080
 
 ثم افتح: `http://localhost:8080`
 
+## تطبيق أندرويد (APK)
+
+يحتوي المجلد `android/` على مشروع أندرويد يغلّف الكتاب داخل تطبيق يعمل دون إنترنت
+(WebView يعرض الملفات المضمّنة في `assets/www`).
+
+### التنزيل الجاهز
+
+من تبويب **Actions** في المستودع ← آخر تشغيل لـ «Build Android APK» ← قسم **Artifacts** ←
+تنزيل `sharh-al-ajurrumiyya-apk` ثم فك الضغط عن `app-debug.apk`.
+
+### البناء عبر GitHub Actions
+
+كل دفعة إلى الفرع `main` تُشغّل ملف `.github/workflows/android.yml` تلقائيًا:
+تهيئة Java 17 وAndroid SDK 34 وGradle، ثم نسخ ملفات الكتاب إلى أصول التطبيق،
+ثم `assembleDebug` ورفع الـ APK كـ Artifact. ويمكن تشغيله يدويًا من Actions ← Run workflow.
+
+### البناء على جهازك
+
+```bash
+mkdir -p android/app/src/main/assets/www
+cp index.html manifest.webmanifest sw.js android/app/src/main/assets/www/
+cp -r assets android/app/src/main/assets/www/
+gradle -p android assembleDebug
+```
+
+الناتج: `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+### التثبيت على الهاتف
+
+1. انسخ ملف `app-debug.apk` إلى الهاتف.
+2. افتحه ثم اختر **تثبيت**، وإن ظهر تحذير فامنح التطبيق إذن «تثبيت تطبيقات غير معروفة».
+3. بعد التثبيت سيظهر التطبيق باسم «شرح الآجرومية» ويعمل كليًا بلا اتصال بالإنترنت.
+
+> هذا الإصدار موقّع بمفتاح تصحيح (debug)، فهو مناسب للاستخدام الشخصي والتجربة.
+> للنشر على متجر Play يُنشأ مفتاح إصدار (release keystore) ويُوقّع به `assembleRelease`.
+
 ## النشر على GitHub Pages
 
 1. ارفع محتويات المشروع إلى المستودع.
