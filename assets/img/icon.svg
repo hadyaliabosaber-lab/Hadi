@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15406f"/>
+      <stop offset="1" stop-color="#08182f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6c987"/>
+      <stop offset="1" stop-color="#b08d4f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="76" fill="none" stroke="url(#gold)" stroke-width="6" opacity=".9"/>
+  <rect x="42" y="42" width="428" height="428" rx="64" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".55"/>
+
+  <!-- زخرفة علوية -->
+  <g fill="none" stroke="url(#gold)" stroke-width="4" opacity=".8">
+    <path d="M256 62c-16 14-16 30 0 44 16-14 16-30 0-44z"/>
+    <path d="M196 78c10 12 24 16 40 12"/>
+    <path d="M316 78c-10 12-24 16-40 12"/>
+  </g>
+
+  <!-- كتاب مفتوح -->
+  <g>
+    <path d="M256 176c-34-24-76-32-120-30v190c44-2 86 6 120 30z" fill="#f7ecd5" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M256 176c34-24 76-32 120-30v190c-44-2-86 6-120 30z" fill="#efe0c0" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M256 176v190" stroke="url(#gold)" stroke-width="5"/>
+    <g stroke="#8a6a2e" stroke-width="4" opacity=".55" stroke-linecap="round">
+      <path d="M168 206c24 0 46 4 68 12"/>
+      <path d="M168 240c24 0 46 4 68 12"/>
+      <path d="M168 274c24 0 46 4 68 12"/>
+      <path d="M168 308c24 0 46 4 68 12"/>
+      <path d="M344 206c-24 0-46 4-68 12"/>
+      <path d="M344 240c-24 0-46 4-68 12"/>
+      <path d="M344 274c-24 0-46 4-68 12"/>
+      <path d="M344 308c-24 0-46 4-68 12"/>
+    </g>
+  </g>
+
+  <!-- قلم -->
+  <g transform="rotate(28 330 372)">
+    <path d="M300 330h56l-6 108-22 34-22-34z" fill="#d9b166" stroke="#8a6a2e" stroke-width="4"/>
+    <path d="M318 300h20v34h-20z" fill="#b02a1f" stroke="#8a6a2e" stroke-width="4"/>
+  </g>
+
+  <!-- زخرفة سفلية -->
+  <g fill="url(#gold)" opacity=".85">
+    <circle cx="256" cy="452" r="6"/>
+    <circle cx="226" cy="452" r="3.5"/>
+    <circle cx="286" cy="452" r="3.5"/>
+  </g>
+</svg>

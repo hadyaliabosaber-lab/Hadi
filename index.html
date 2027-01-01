@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2a52">
+<meta name="description" content="شرح متن الآجرومية — كتاب إلكتروني يُقلَّب على صفحاته كالكتاب الورقي: متن مشكول، وشرح ميسّر، وأمثلة معربة.">
+<title>شرح الآجرومية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="topbar">
+    <button class="tb-btn" id="btn-toc" title="الفهرس" aria-label="الفهرس">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>الفهرس</span>
+    </button>
+
+    <div class="tb-title">شرح الآجرومية</div>
+
+    <div class="tb-tools">
+      <button class="tb-btn icon" id="btn-search" title="بحث" aria-label="بحث">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tb-btn icon" id="btn-font-dec" title="تصغير الخط" aria-label="تصغير الخط">أ−</button>
+      <button class="tb-btn icon" id="btn-font-inc" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
+    </div>
+  </header>
+
+  <!-- ===== منصة الكتاب ===== -->
+  <main class="stage" id="stage">
+    <button class="nav-arrow right" id="btn-prev" aria-label="الصفحة السابقة" title="السابق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="book-wrap">
+      <div class="book" id="book" dir="ltr">
+        <div class="slot left" id="slotLeft"></div>
+        <div class="slot right" id="slotRight"></div>
+        <div class="leaf" id="leaf" aria-hidden="true">
+          <div class="leaf-face front" id="leafFront"></div>
+          <div class="leaf-face back" id="leafBack"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-arrow left" id="btn-next" aria-label="الصفحة التالية" title="التالي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </main>
+
+  <!-- ===== الشريط السفلي ===== -->
+  <footer class="bottombar">
+    <div class="bb-info" id="bbInfo">—</div>
+    <input type="range" id="progress" min="0" max="1" value="0" step="1" aria-label="موضع القراءة">
+  </footer>
+
+  <!-- ===== لوحة الفهرس والبحث ===== -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-tabs">
+        <button class="dtab active" data-tab="toc">الفهرس</button>
+        <button class="dtab" data-tab="search">بحث</button>
+      </div>
+      <button class="drawer-close" id="drawer-close" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div class="drawer-body" id="tab-toc">
+      <ol class="toc-list" id="tocList"></ol>
+    </div>
+
+    <div class="drawer-body" id="tab-search" hidden>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="اكتب كلمة للبحث في الكتاب…" autocomplete="off">
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </aside>
+
+  <!-- ===== قياس الصفحات (مخفي) ===== -->
+  <div class="measure-wrap" aria-hidden="true">
+    <div class="page measure" id="measurePage">
+      <div class="page-inner">
+        <div class="page-head"></div>
+        <div class="page-body" id="measureBody"></div>
+        <div class="page-foot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="assets/js/data-00-front.js"></script>
+<script src="assets/js/data-01-kalam.js"></script>
+<script src="assets/js/data-02-murab-bat.js"></script>
+<script src="assets/js/data-03-marfu-at.js"></script>
+<script src="assets/js/data-04-mansubat.js"></script>
+<script src="assets/js/data-05-makhfudat.js"></script>
+<script src="assets/js/book.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
